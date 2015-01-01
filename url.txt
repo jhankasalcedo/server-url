@@ -1,1 +1,1 @@
-https://consist-interaction-andrews-her.trycloudflare.com
+https://api.trycloudflare.com
