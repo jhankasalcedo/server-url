@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JM Vidriería</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; min-height: 100vh;
+         display: grid; place-items: center; background: #fff; color: #222;
+         text-align: center; padding: 16px; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<p id="estado">Conectando con el servidor…</p>
+<script>
+  const estado = document.getElementById("estado");
+  fetch("url.txt?t=" + Date.now(), { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error(); return r.text(); })
+    .then(texto => {
+      const url = texto.trim();
+      if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url)) throw new Error();
+      location.replace(url + "/");
+    })
+    .catch(() => {
+      estado.textContent = "No se pudo conectar. Recarga la página en un momento.";
+    });
+</script>
+<noscript>Activa JavaScript para continuar.</noscript>
+</body>
+</html>
